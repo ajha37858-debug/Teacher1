@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/usr/share/nginx/html
+    command: /bin/sh -c "sed -i 's/listen  *80;/listen 3000;/g' /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"
